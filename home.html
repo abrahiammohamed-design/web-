@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG IBRAHIM MOHAMED | المنصة التعليمية</title>
+    <!-- استدعاء خط Cairo والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ربط ملف الـ CSS الخارجي المطور -->
+    <link rel="stylesheet" href="cod/style.css">
+</head>
+<body>
+
+<button class="menu-toggle-btn" onclick="toggleSidebar()"><i class="fa-solid fa-gear"></i></button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app-sidebar" id="appSidebar">
+    <div style="padding: 40px 30px; border-bottom: 1px solid #333;">
+        <h3 style="color:var(--engineer-blue)">ENGINEER.OS</h3>
+        <p style="font-size: 12px; opacity: 0.6;">نظام إدارة المشاريع الهندسية</p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <a href="cod/docoment.html" class="menu-item"><i class="fa-solid fa-file-contract"></i> مستندات المشروع</a>
+        <a href="cod/vscode.html" class="menu-item"><i class="fa-solid fa-code"></i> بيئة التطوير (IDE)</a>
+        <a href="cod/Diagram Editor.html" class="menu-item"><i class="fa-solid fa-sitemap"></i> المخططات الهندسية</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-calculator"></i> الحسابات التقنية</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-user-tie"></i> الملف الهندسي</a>
+    </div>
+</div>
+
+<script>
+    function toggleSidebar() {
+        document.getElementById('appSidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+    }
+</script>
+
+    <!-- 🌟 السكشن الأول: التعريف بالمهندس (Hero Section) -->
+    <section class="hero-section">
+        <div class="hero-container">
+            
+            <!-- عمود الصورة الشخصية مع تأثير الأبعاد -->
+            <div class="hero-image-box">
+                <div class="image-wrapper">
+                    <!-- استبدل الرابط أدناه برابط صورتك الشخصية الحقيقية -->
+                    <img src="22.jpeg" alt="ENG IBRAHIM MOHAMED">
+                </div>
+            </div>
+
+            <!-- عمود النصوص والتعريف -->
+            <div class="hero-text-box">
+                <span class="badge">مرحباً بكم في منصتي 🚀</span>
+                <h1 class="hero-name">ENG IBRAHIM MOHAMED</h1>
+                <h2 class="hero-title">Full-Stack Web Developer & Instructor</h2>
+                <p class="hero-bio">
+    مهندس برمجيات متخصص في تطوير واجهات الويب وتطبيقات تكنولوجيا التعليم. شغوف بتبسيط تقنيات ولغات البرمجة <span class="highlight">HTML</span> و <span class="highlight">CSS</span> و <span class="highlight">JS</span> و <span class="highlight">Bootstrap</span> و <span class="highlight">PHP</span> و <span class="highlight">SQL</span> للطلاب، ومساعدتهم على بناء مشاريع حقيقية متكاملة من الصفر وباحترافية عالية.
+</p>
+                <!-- أزرار تفاعلية -->
+                <div class="hero-btns">
+                    <a href="cod/ROOM.html" class="btn-primary">تصفح غرف الشرح</a>
+                    <a href="#" class="btn-secondary">مكتبة الأكواد</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 🛠️ الهيدر السفلي المضيء والثابت -->
+   <nav class="bottom-nav">
+    <div class="nav-indicator"></div>
+    <ul class="nav-menu">
+        <!-- تأكد من كتابة اسم صفحتك الرئيسية هنا بدلاً من #، وليكن index.html -->
+        <li class="nav-item"><a href="home.html" class="nav-link"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a></li>
+        <li class="nav-item"><a href="cod/ROOM.html" class="nav-link"><i class="fa-solid fa-door-open"></i><span>الغرف</span></a></li> 
+        <li class="nav-item"><a href="cod/COD.HTML" class="nav-link"><i class="fa-solid fa-code"></i><span>الأكواد</span></a></li>
+        <li class="nav-item"><a href="cod/acont.html" class="nav-link"><i class="fa-regular fa-user"></i><span>حسابي</span></a></li>
+    </ul>
+</nav>
+
+
+<div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+    <div class="divider-line"></div>
+</div>
+
+<!-- 🌟 السكشن الثاني: محطة التحكم والتعلم الذكي -->
+<section class="learning-hub">
+    <div class="hub-container">
+        
+        <!-- كارت غرف الكورسات -->
+
+        <!-- كارت مساعد الأكواد -->
+        <div class="hub-card">
+            <div class="card-icon icon-purple">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <h3 class="card-title">مساعد الأكواد</h3>
+            <p class="card-desc">احصل على الأكواد الجاهزة للمشاريع واطلب دعم برمجياً لحل مشاكل كودك.</p>
+            <a href="#" class="card-btn btn-purple">طلب كود <i class="fa-solid fa-arrow-left mt-1"></i></a>
+        </div>
+
+        <div class="hub-card">
+            <div class="card-icon icon-blue">
+                <i class="fa-solid fa-door-open"></i>
+            </div>
+            <h3 class="card-title">غرف الشرح</h3>
+            <p class="card-desc">شاهد المحاضرات المرئية لـ HTML, CSS, JS, PHP وتتبع دروسك خطوة بخطوة.</p>
+            <a href="#" class="card-btn btn-blue">دخول الغرف <i class="fa-solid fa-arrow-left mt-1"></i></a>
+        </div>
+
+
+        <!-- كارت مركز الاختبارات -->
+        <div class="hub-card">
+            <div class="card-icon icon-amber">
+                <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <h3 class="card-title">مركز الاختبارات</h3>
+            <p class="card-desc">اختبر مستواك البرمجي بعد كل درس عبر كويزات تفاعلية وتقييم فوري.</p>
+            <a href="#" class="card-btn btn-amber">ابدأ الاختبار <i class="fa-solid fa-arrow-left mt-1"></i></a>
+        </div>
+
+        <!-- كارت الدعم والمناقشة -->
+        <div class="hub-card">
+            <div class="card-icon icon-teal">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <h3 class="card-title">غرف المناقشة</h3>
+            <p class="card-desc">اطرح أسئلتك وتواصل مباشرة مع البشمهندس لمراجعة كودك ومشاريعك.</p>
+            <a href="#" class="card-btn btn-teal">انضم للمجتمع <i class="fa-solid fa-arrow-left mt-1"></i></a>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="contact-section">
+    <div class="contact-container">
+        
+        <div class="contact-info-card">
+            <span class="badge">📞 تواصل مباشر</span>
+            <h2>هل لديك أي استفسار؟</h2>
+            <p>يمكنك مراسلتنا فوراً عبر النموذج، أو الاتصال بالبشمهندس مباشرة عبر وسائل التواصل المتاحة.</p>
+            
+            <div class="info-links">
+                <a href="tel:+20108061560" class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <span>01068061560</span>
+                </a>
+                <a href="https://wa.me/201068061560" target="_blank" class="info-item">
+                    <div class="info-icon whatsapp-color"><i class="fa-brands fa-whatsapp"></i></div>
+                    <span>راسلنا على واتساب</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="contact-form-card">
+            <form id="studentContactForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label for="studentName">اسم الطالب ثلاثي</label>
+                    <input type="text" id="studentName" placeholder="اكتب اسمك هنا..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentPhone">رقم الهاتف (واتساب)</label>
+                    <input type="tel" id="studentPhone" placeholder="01xxxxxxxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentMsg">نص الاستفسار أو الرسالة</label>
+                    <textarea id="studentMsg" rows="3" placeholder="اكتب سؤالك للبشمهندس إبراهيم..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>إرسال عبر الواتساب</span>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+
+<div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+    <div class="divider-line"></div>
+</div>
+
+
+<section class="magic-skills-section">
+    <div class="skills-title-box">
+        <span class="magic-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> التقنيات الحالية</span>
+    </div>
+
+    <div class="magic-grid">
+        
+        <div class="magic-card html-magic">
+            <div class="magic-content">
+                <div class="magic-icon"><i class="fa-brands fa-html5"></i></div>
+                <span class="magic-name">HTML5</span>
+            </div>
+        </div>
+
+        <div class="magic-card css-magic">
+            <div class="magic-content">
+                <div class="magic-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                <span class="magic-name">CSS3</span>
+            </div>
+        </div>
+
+        <div class="magic-card js-magic">
+            <div class="magic-content">
+                <div class="magic-icon"><i class="fa-brands fa-js"></i></div>
+                <span class="magic-name">JavaScript</span>
+            </div>
+        </div>
+
+        <div class="magic-card bootstrap-magic">
+            <div class="magic-content">
+                <div class="magic-icon"><i class="fa-brands fa-bootstrap"></i></div>
+                <span class="magic-name">Bootstrap</span>
+            </div>
+        </div>
+
+        <div class="magic-card php-magic">
+            <div class="magic-content">
+                <div class="magic-icon"><i class="fa-brands fa-php"></i></div>
+                <span class="magic-name">PHP</span>
+            </div>
+        </div>
+
+        <div class="magic-card sql-magic">
+            <div class="magic-content">
+                <div class="magic-icon"><i class="fa-solid fa-database"></i></div>
+                <span class="magic-name">SQL</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<footer class="royal-angled-footer">
+    
+    <div class="purple-aurora-glow"></div>
+
+    <div class="royal-footer-container">
+        
+        <h3 class="royal-title">ENG. <span>ABRAHIAM MOHAMED</span></h3>
+        
+        <div class="royal-buttons-grid">
+            
+            <a href="tel:+20108061560" class="royal-btn gold-phone">
+                <i class="fa-solid fa-phone"></i>
+                <span>0108061560</span>
+            </a>
+            
+            <a href="https://wa.me/20108061560" target="_blank" class="royal-btn gold-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>واتساب فوراً</span>
+            </a>
+            
+        </div>
+
+        <p class="royal-copyright">جميع الحقوق محفوظة © 2026 | تصاميم ملكية خاصة</p>
+        
+    </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ربط ملف الـ JavaScript للحركة السفلية -->
+    <script src="cod/nod.js"></script>
+</body>
+</html>

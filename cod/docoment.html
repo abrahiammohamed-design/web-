@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محرر النصوص الاحترافي المتكامل - Word To PDF</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- TinyMCE Core (محرر النصوص العالمي المتكامل) -->
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@6/tinymce.min.js" referrerpolicy="origin"></script>
+    <!-- html2pdf Library (لتحويل محتوى الصفحة بدقة إلى PDF) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        body {
+            background-color: #f1f3f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        /* شريط التحكم العلوي الثابت للخصائص الإضافية والتصدير */
+        .fixed-top-panel {
+            background: #ffffff;
+            border-bottom: 2px solid #dee2e6;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        /* مساحة العمل المحيطة بالورقة */
+        .editor-workspace {
+            padding: 30px 10px;
+            display: flex;
+            justify-content: center;
+        }
+        /* محاكي ورقة الـ Word الحقيقية */
+        .word-paper-container {
+            width: 850px;
+            min-height: 1100px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.12);
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+        /* طبقة العلامة المائية المتكررة المتقدمة خلف النصوص */
+        .dynamic-watermark-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+            opacity: 0.05;
+            display: none;
+        }
+        /* إخفاء الحدود والتحكم المباشر في شكل الـ Editor المدمج */
+        .tox-tinymce {
+            border: none !important;
+            border-radius: 0 !important;
+            min-height: 1100px !important;
+            background: transparent !important;
+        }
+        /* مؤشر خط الفاصل بين الصفحات في العرض للتوضيح فقط */
+        .page-separator-line {
+            border-top: 2px dashed #0d6efd;
+            margin: 35px 0;
+            position: relative;
+            text-align: center;
+            opacity: 0.6;
+        }
+        .page-separator-line span {
+            background: #f1f3f6;
+            padding: 0 12px;
+            color: #0d6efd;
+            font-weight: bold;
+            font-size: 13px;
+            position: relative;
+            top: -11px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التحكم العلوي الثابت للخصائص الإضافية والتصدير -->
+    <div class="fixed-top-panel">
+        <div class="container-fluid d-flex flex-wrap gap-3 align-items-center justify-content-between">
+            
+            <!-- أزرار إدراج الصفحات والأغلفة الهيكلية -->
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <button class="btn btn-sm btn-primary d-flex align-items-center gap-1 fw-bold" onclick="addCoverPage()">
+                    📄 إدراج غلاف بحث منسق
+                </button>
+                <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 fw-bold" onclick="addNewBlankPage()">
+                    ➕ إضافة صفحة جديدة
+                </button>
+                
+                <div class="vr mx-2"></div>
+                
+                <!-- ميزة تلوين خلفية الصفحة بالكامل -->
+                <div class="d-flex align-items-center gap-2">
+                    <label class="small fw-bold text-muted mb-0">🎨 خلفية الصفحة:</label>
+                    <input type="color" id="pageBackground" class="form-control form-control-color form-control-sm" value="#ffffff" onchange="changePageColor(this.value)">
+                </div>
+            </div>
+
+            <!-- التحكم المتقدم في العلامة المائية الرسمية المكررة -->
+            <div class="d-flex flex-wrap gap-2 align-items-center bg-light p-1 rounded border">
+                <span class="small fw-bold text-secondary ps-2">🕵️ العلامة المائية:</span>
+                <input type="text" id="watermarkTextInput" class="form-control form-control-sm" style="width: 140px;" placeholder="اكتب الكلمة هنا...">
+                <button class="btn btn-sm btn-dark fw-bold" onclick="applyWatermarkPattern()">تطبيق</button>
+                <button class="btn btn-sm btn-secondary" onclick="clearWatermarkPattern()">إزالة</button>
+            </div>
+
+            <!-- زر التصدير الفوري والذكي لـ PDF -->
+            <div>
+                <button class="btn btn-success fw-bold d-flex align-items-center gap-2 px-4 shadow-sm" onclick="exportDocumentToPDF()">
+                    📥 حفظ المستند بصيغة PDF
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- منطقة مستند الـ Word والعمل -->
+    <div class="editor-workspace">
+        <div id="captureArea" class="word-paper-container">
+            <!-- طبقة مخصصة لتوليد وتكرار العلامة المائية -->
+            <div id="watermarkLayer" class="dynamic-watermark-overlay"></div>
+            
+            <!-- مساحة المحرر الفعلي الثابت بخصائص وورد الكاملة -->
+            <textarea id="wordTextProcessor">
+                <h1 style="text-align: center; color: #1e3a8a; font-family: 'Cairo', sans-serif;">📄 مستند رسمي احترافي</h1>
+                <p style="text-align: right; font-size: 16px;">مرحباً بك في المحرر الاحترافي المتكامل. جميع الخصائص مثبتة بالأعلى وجاهزة للاستخدام الفوري ومحاكاة برنامج Word بدقة:</p>
+                <ul style="text-align: right; font-size: 15px; line-height: 1.8;">
+                    <li><b>شريط الأدوات (ثابت بالأسفل):</b> يحتوي على خصائص تغيير نوع الخط (خطوط عربية مثل Cairo و Amiri)، الحجم، اللون، خلفية النص، العريض، المائل، وتحته خط، والمحاذاة الكاملة.</li>
+                    <li><b>إدراج الجداول والصور:</b> يمكنك من شريط الأدوات الضغط على زر الجدول لتصميمه مباشرة، أو زر الصورة لرفع ملفاتك من جهاز الكمبيوتر فوراً.</li>
+                    <li><b>أدوات الصفحة العليا:</b> تتيح لك إدراج صفحات أغلفة، إضافة فواصل صفحات جديدة، مع تغيير كامل للون خلفية الورقة.</li>
+                    <li><b>العلامة المائية:</b> اكتب الكلمة التي تريدها بالأعلى واضغط تطبيق لتتكرر تلقائياً على المستند بالكامل بشكل مائل وخفيف.</li>
+                </ul>
+            </textarea>
+        </div>
+    </div>
+
+    <script>
+        // إعداد وتثبيت محرر النصوص الاحترافي العالمي (TinyMCE) بخصائص ثابتة وشاملة كالوورد
+        tinymce.init({
+            selector: '#wordTextProcessor',
+            plugins: 'table image lists link charmap preview code directionality textcolor hr',
+            toolbar: 'undo redo | fontfamily fontsize | bold italic underline forecolor backcolor | alignleft aligncenter alignright alignjustify | ltr rtl | table image | numlist bullist hr | preview code',
+            height: 1050,
+            inline: false, // يضمن بقاء أشرطة الأدوات ثابتة تماماً في مكانها
+            menubar: false, // إخفاء القوائم التقليدية لتبسيط الاستخدام والاعتماد على أزرارنا
+            statusbar: false, // إخفاء الشريط السفلي لشكل تصميمي نظيف
+            rtl_ui: true, 
+            directionality: 'rtl',
+            
+            // مكتبة الخطوط الاحترافية المثبتة (عربية وعالمية)
+            font_family_formats: 'Segoe UI=segoe ui,sans-serif; Cairo=Cairo,sans-serif; Amiri=Amiri,serif; Tajawal=Tajawal,sans-serif; Arial=arial,helvetica,sans-serif; Times New Roman=times new roman,serif; Courier New=courier new,monospace; Tahoma=tahoma,sans-serif; Traditional Arabic=traditional arabic,serif;',
+            
+            // نظام رفع وتضمين الصور من الكمبيوتر الشخصي مباشرة
+            image_title: true,
+            automatic_uploads: true,
+            file_picker_types: 'image',
+            file_picker_callback: function (cb, value, meta) {
+                let input = document.createElement('input');
+                input.setAttribute('type', 'file');
+                input.setAttribute('accept', 'image/*');
+                input.onchange = function () {
+                    let file = this.files[0];
+                    let reader = new FileReader();
+                    reader.onload = function () {
+                        let id = 'blobid' + (new Date()).getTime();
+                        let blobCache =  tinymce.activeEditor.editorUpload.blobCache;
+                        let base64 = reader.result.split(',')[1];
+                        let blobInfo = blobCache.create(id, file, base64);
+                        blobCache.add(blobInfo);
+                        cb(blobInfo.blobUri(), { title: file.name });
+                    };
+                    reader.readAsDataURL(file);
+                };
+                input.click();
+            },
+            
+            // نمط وتنسيق افتراضي آمن لداخل المستند لضمان اتساق الأبعاد
+            content_style: 'body { font-family: "Segoe UI", sans-serif; font-size: 16px; padding: 40px; background: transparent !important; line-height: 1.6; }'
+        });
+
+        // 1. وظيفة تغيير لون خلفية المستند بالكامل
+        function changePageColor(color) {
+            document.getElementById('captureArea').style.backgroundColor = color;
+            tinymce.activeEditor.getDoc().body.style.backgroundColor = "transparent";
+        }
+
+        // 2. تطبيق نظام العلامة المائية المتكررة والمائلة (SVG Pattern)
+        function applyWatermarkPattern() {
+            let text = document.getElementById('watermarkTextInput').value;
+            let layer = document.getElementById('watermarkLayer');
+            
+            if (!text.trim()) return;
+
+            // بناء جرافيك مائل ومتكرر هندسياً ليغطي الأوراق الرسمية بامتياز
+            let svgString = `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'><text x='30' y='120' font-size='22' font-weight='bold' font-family='Segoe UI, Arial' transform='rotate(-35 30,120)' fill='#000000'>${text}</text></svg>`;
+            let base64Svg = btoa(unescape(encodeURIComponent(svgString)));
+            
+            layer.style.backgroundImage = "url('data:image/svg+xml;base64," + base64Svg + "')";
+            layer.style.display = 'block';
+        }
+
+        function clearWatermarkPattern() {
+            document.getElementById('watermarkLayer').style.display = 'none';
+            document.getElementById('watermarkTextInput').value = "";
+        }
+
+        // 3. إدراج صفحة غلاف منسقة تلقائياً ومستقلة في أول الملف
+        function addCoverPage() {
+            let coverTemplate = `
+                <div style="border: 4px double #2b2b2b; padding: 40px; margin-bottom: 30px; text-align: center; background-color: rgba(0,0,0,0.01); min-height: 850px; display: flex; flex-direction: column; justify-content: space-between; direction: rtl;">
+                    <div>
+                        <h3 style="text-align: right; margin: 0; font-family: 'Cairo', sans-serif;">المؤسسة أو الشركة الرسمية</h3>
+                        <h4 style="text-align: right; color: #555; margin: 5px 0;">اسم القسم / الكلية أو الإدارة</h4>
+                        <hr style="border-top: 2px solid #2b2b2b; margin-top: 15px;">
+                    </div>
+                    <div style="margin-top: 130px;">
+                        <h1 style="font-size: 38px; color: #111; font-weight: bold; margin-bottom: 15px; font-family: 'Cairo', sans-serif;">عنوان المستند أو البحث الرئيسي</h1>
+                        <h3 style="color: #555; font-weight: normal;">العنوان التوضيحي الفرعي</h3>
+                    </div>
+                    <div style="margin-top: 180px; text-align: right; font-size: 15px; line-height: 1.8;">
+                        <p><b>إعداد الباحث / الموظف:</b> ............................................................</p>
+                        <p><b>تحت إشراف / مراجعة:</b> ............................................................</p>
+                        <p><b>تاريخ الإصدار:</b> 2026م</p>
+                    </div>
+                </div>
+                <div class="page-separator-line" contenteditable="false"><span>✂️ فاصل صفحات تلقائي للطباعة</span></div>
+                <p style="page-break-before: always;"></p>
+                <p>&nbsp;</p>
+            `;
+            let currentText = tinymce.activeEditor.getContent();
+            tinymce.activeEditor.setContent(coverTemplate + currentText);
+        }
+
+        // 4. إدراج صفحة جديدة متوافقة مع معايير تقسيم الـ PDF
+        function addNewBlankPage() {
+            let pageBreakTemplate = `
+                <p>&nbsp;</p>
+                <div class="page-separator-line" contenteditable="false"><span>✂️ فاصل صفحات تلقائي للطباعة</span></div>
+                <p style="page-break-before: always;"></p>
+                <p>&nbsp;</p>
+            `;
+            tinymce.activeEditor.execCommand('mceInsertContent', false, pageBreakTemplate);
+        }
+
+        // 5. عملية التصدير الذكية وحفظ الملف كـ PDF عالي الجودة والدقة
+        function exportDocumentToPDF() {
+            let editorContent = tinymce.activeEditor.getContent();
+            let pageBgColor = document.getElementById('captureArea').style.backgroundColor || '#ffffff';
+            let watermarkBackground = document.getElementById('watermarkLayer').style.backgroundImage;
+            let watermarkDisplay = document.getElementById('watermarkLayer').style.display;
+
+            // إنشاء عنصر مؤقت لإعدادات الطباعة النظيفة من غير أزرار التحكم
+            let tempContainer = document.createElement('div');
+            tempContainer.style.width = '800px';
+            tempContainer.style.padding = '0';
+            tempContainer.style.backgroundColor = pageBgColor;
+            tempContainer.style.position = 'relative';
+            tempContainer.style.direction = 'rtl';
+
+            // دمج العلامة المائية في ملف الطباعة المؤقت في حال تفعيلها
+            if (watermarkDisplay === 'block') {
+                let wmLayer = document.createElement('div');
+                wmLayer.style.position = 'absolute';
+                wmLayer.style.top = '0';
+                wmLayer.style.left = '0';
+                wmLayer.style.width = '100%';
+                wmLayer.style.height = '100%';
+                wmLayer.style.pointerEvents = 'none';
+                wmLayer.style.opacity = '0.05';
+                wmLayer.style.backgroundImage = watermarkBackground;
+                wmLayer.style.zIndex = '0';
+                tempContainer.appendChild(wmLayer);
+            }
+
+            // تضمين النصوص والجداول والصور المنسقة
+            let textWrapper = document.createElement('div');
+            textWrapper.style.position = 'relative';
+            textWrapper.style.zIndex = '10';
+            textWrapper.innerHTML = editorContent;
+            
+            // تنظيف المستند من خطوط الفواصل التوضيحية لكي لا تظهر في الطباعة النهائية
+            let indicators = textWrapper.querySelectorAll('.page-separator-line');
+            indicators.forEach(el => el.remove());
+
+            tempContainer.appendChild(textWrapper);
+
+            // إعدادات تصدير الـ PDF بمقاييس الورق العالمي A4 وبدقة مضاعفة
+            let options = {
+                margin:       [12, 12, 12, 12],
+                filename:     'Document_Professional.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { 
+                    scale: 2, // رفع جودة ووضوح الكلمات والخطوط لمنع التشوش والبكسلة
+                    useCORS: true,
+                    backgroundColor: pageBgColor
+                },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'] }
+            };
+
+            // تشغيل المعالجة والتحميل التلقائي للملف فوراً
+            html2pdf().set(options).from(tempContainer).save();
+        }
+    </script>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

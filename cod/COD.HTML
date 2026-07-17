@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة التطوير الشاملة | Eng. Ibrahim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Fira+Code:wght@400;700&display=swap">
+
+    <style>
+        /* ==========================================================================
+           🎨 الستايل الملكي الفخم والموحد للمنصة التعليمية
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #0c0a0f; /* أسود أرجواني عميق مريح جداً للعين */
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+
+        /* 🌌 هالة النيون الخلفية الساحرة */
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            left: -200px;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.3) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 🌟 الهيدر العلوي للمنصة */
+        .main-header {
+            background: rgba(12, 10, 15, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(46, 16, 101, 0.6);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        .main-header .back-btn { color: #ffffff; text-decoration: none; font-size: 1.2rem; }
+        .main-header .back-btn:hover { color: #facc15; }
+        .brand-logo { font-size: 1.3rem; font-weight: 900; }
+        .brand-logo span { color: #facc15; }
+
+        /* 👑 عنوان المنصة */
+        .hero-section {
+            text-align: center;
+            margin: 25px auto 10px auto;
+            max-width: 750px;
+            width: calc(100% - 32px);
+            position: relative;
+            z-index: 5;
+        }
+        .hero-section h1 { font-size: 1.65rem; font-weight: 900; margin-bottom: 6px; color: #ffffff; }
+        .hero-section h1 span { color: #facc15; text-shadow: 0 0 10px rgba(250, 204, 21, 0.3); }
+        .hero-section p { font-size: 0.85rem; color: #94a3b8; font-weight: 700; }
+
+        /* 🎛️ أزرار التصفية والفلترة الذكية (Filter Buttons) */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px auto 25px auto;
+            max-width: 750px;
+            width: calc(100% - 32px);
+            position: relative;
+            z-index: 5;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+        .filter-btn.active {
+            background: #facc15;
+            color: #0c0a0f;
+            border-color: #facc15;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+        }
+
+        /* 💻 حاوية الكورس والدروس */
+        .course-container {
+            max-width: 750px;
+            width: calc(100% - 32px);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* 💠 كارت الدرس المنظم */
+        .lesson-card {
+            background: linear-gradient(135deg, #040405 0%, #11091c 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        /* تلوين حواف الكروت حسب نوع المنهج */
+        .lesson-card[data-lang="html"] { border: 2px solid rgba(234, 88, 12, 0.5); }
+        .lesson-card[data-lang="css"] { border: 2px solid rgba(37, 99, 235, 0.5); }
+        .lesson-card[data-lang="js"] { border: 2px solid rgba(250, 204, 21, 0.5); }
+
+        .lesson-card-header {
+            background: #120f17;
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .lesson-card-header h3 { font-size: 1.05rem; font-weight: 900; color: #ffffff; }
+        
+        /* شارات اللغات الملونة */
+        .lesson-badge { font-size: 0.7rem; padding: 2px 10px; border-radius: 6px; font-weight: 900; }
+        .badge-html { background: rgba(234, 88, 12, 0.15); border: 1px solid #ea580c; color: #f97316; }
+        .badge-css { background: rgba(37, 99, 235, 0.15); border: 1px solid #2563eb; color: #60a5fa; }
+        .badge-js { background: rgba(250, 204, 21, 0.15); border: 1px solid #facc15; color: #facc15; }
+
+        .lesson-card-body { padding: 20px; }
+
+        /* 📋 الجداول التعليمية المبسطة */
+        .explain-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        .explain-table th, .explain-table td {
+            text-align: right;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.88rem;
+        }
+        .explain-table th { color: #94a3b8; font-weight: 900; border-bottom: 2px solid rgba(255, 255, 255, 0.1); }
+        .code-label {
+            font-family: 'Fira Code', monospace;
+            color: #facc15;
+            font-weight: 700;
+            background: rgba(4, 4, 5, 0.6);
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            direction: ltr;
+        }
+        .desc-text { color: #cbd5e1; line-height: 1.6; }
+
+        /* 💻 صناديق كود التجربة المعزول */
+        .demo-code-title {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .demo-code-title i { color: #a7f3d0; }
+        .code-box-wrapper {
+            background: #040405;
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .code-snippet {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: #a7f3d0; /* لون أخضر مريح لقراءة الشفرات البرمجية */
+            white-space: pre-wrap;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           📱 ستايل شريط التنقل السفلي المضيء والثابت
+           ========================================================================== */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 70px;
+            background-color: rgba(4, 4, 5, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(46, 16, 101, 0.4); display: flex; justify-content: center; align-items: center;
+            z-index: 9999; padding: 0 10px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .nav-menu { position: relative; display: flex; width: 100%; max-width: 500px; justify-content: space-between; list-style: none; padding: 0; margin: 0; }
+        .nav-item { position: relative; flex: 1; display: flex; justify-content: center; align-items: center; height: 100%; z-index: 2; }
+        .nav-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #94a3b8; text-decoration: none; width: 100%; height: 60px; border-radius: 14px; transition: color 0.3s; gap: 4px; }
+        .nav-link i { font-size: 1.25rem; transition: transform 0.3s; }
+        .nav-link span { font-size: 0.75rem; font-weight: 700; }
+        .nav-link.active { color: #facc15; }
+        .nav-link.active i { transform: translateY(-2px); text-shadow: 0 0 10px rgba(250, 204, 21, 0.4); }
+        .nav-indicator { position: absolute; top: 50%; transform: translateY(-50%); height: 48px; background: radial-gradient(circle, rgba(46, 16, 101, 0.9) 0%, rgba(12, 10, 15, 0.4) 100%); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 14px; z-index: 1; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header class="main-header">
+        <a href="../home.html" class="back-btn"><i class="fa-solid fa-arrow-right"></i></a>
+        <span class="brand-logo">Eng. <span>Ibrahim</span></span>
+        <div style="width: 20px;"></div>
+    </header>
+
+    <section class="hero-section">
+        <h1>الموسوعة التعليمية الشاملة لـ <span>لغات الويب</span></h1>
+        <p>المنهج الكامل المرتب خطوة بخطوة مع كود تجربة تفاعلي تحت كل قسم</p>
+    </section>
+
+    <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">عرض كل الدروس</button>
+        <button class="filter-btn" data-filter="html">دروس HTML</button>
+        <button class="filter-btn" data-filter="css">دروس CSS</button>
+        <button class="filter-btn" data-filter="js">دروس JavaScript</button>
+    </div>
+
+    <main class="course-container" id="courseContainer">
+
+        <div class="lesson-card" data-lang="html">
+            <div class="lesson-card-header">
+                <h3>1. أساس وبنية الصفحة الرئيسية</h3>
+                <span class="lesson-badge badge-html">HTML</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الكود</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">&lt;html&gt;</span></td><td class="desc-text">جذر وحاوية مستند الويب بالكامل.</td></tr>
+                        <tr><td><span class="code-label">&lt;head&gt;</span></td><td class="desc-text">منطقة الإعدادات وعنوان الصفحة واستدعاء الملفات الخارجية.</td></tr>
+                        <tr><td><span class="code-label">&lt;body&gt;</span></td><td class="desc-text">جسم الصفحة الذي يحتوي على العناصر المرئية للمستخدم.</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">&lt;html lang="ar" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;title&gt;كفرصقر ستورز&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- محتوى المتجر هنا --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="html">
+            <div class="lesson-card-header">
+                <h3>2. العناوين والفقرات النصية</h3>
+                <span class="lesson-badge badge-html">HTML</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الكود</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">&lt;h1&gt; - &lt;h6&gt;</span></td><td class="desc-text">وسوم العناوين؛ h1 هو الأكبر والأهم و h6 هو الأصغر.</td></tr>
+                        <tr><td><span class="code-label">&lt;p&gt;</span></td><td class="desc-text">وسام الفقرة (Paragraph) لكتابة النصوص الطويلة والوصف.</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">&lt;h1&gt;أهلاً بكم في متجرنا&lt;/h1&gt;
+&lt;p&gt;هذا النص عبارة عن وصف لمنتجات قسم الملابس الجاهزة.&lt;/p&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="html">
+            <div class="lesson-card-header">
+                <h3>3. فواصل السطور والخطوط الفاصلة</h3>
+                <span class="lesson-badge badge-html">HTML</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الكود</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">&lt;br&gt;</span></td><td class="desc-text">وسام كسر السطر والنزول لسطر جديد فوراً (Line Break).</td></tr>
+                        <tr><td><span class="code-label">&lt;hr&gt;</span></td><td class="desc-text">رسم خط أفقي فاصل للفصل البصري بين الأقسام (Horizontal Rule).</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">&lt;p&gt;السطر الأول من الوصف.&lt;br&gt;السطر الثاني مباشرة بعد الكسر.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;نص جديد يبدأ بعد الخط الفاصل الهيكلي.&lt;/p&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="html">
+            <div class="lesson-card-header">
+                <h3>4. الروابط واللينكات بأنواعها</h3>
+                <span class="lesson-badge badge-html">HTML</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الكود / الخاصية</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">&lt;a&gt;</span></td><td class="desc-text">وسام الرابط التشعبي للانتقال لصفحة أخرى (Anchor).</td></tr>
+                        <tr><td><span class="code-label">href="..."</span></td><td class="desc-text">تحديد مسار أو رابط عنوان الصفحة المستهدفة.</td></tr>
+                        <tr><td><span class="code-label">target="_blank"</span></td><td class="desc-text">خاصية لفتح الرابط في علامة تبويب خارجية جديدة.</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">&lt;a href="acont.html"&gt;الانتقال إلى حسابي (رابط داخلي)&lt;/a&gt;
+&lt;a href="https://www.google.com" target="_blank"&gt;ابحث على جوجل (رابط خارجي)&lt;/a&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="html">
+            <div class="lesson-card-header">
+                <h3>5. جلب وعرض الصور (Images)</h3>
+                <span class="lesson-badge badge-html">HTML</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الخاصية</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">src="..."</span></td><td class="desc-text">مسار أو رابط ملف الصورة المراد عرضها (Source).</td></tr>
+                        <tr><td><span class="code-label">alt="..."</span></td><td class="desc-text">نص بديل يظهر إذا فشل تحميل الصورة ولتحسين السيو (SEO).</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">&lt;img src="logo.png" alt="لوجو كفرصقر ستورز" width="120" height="60"&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="html">
+            <div class="lesson-card-header">
+                <h3>6. هيكلة وبناء الجداول (Tables)</h3>
+                <span class="lesson-badge badge-html">HTML</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الكود</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">&lt;table&gt;</span></td><td class="desc-text">الحاوية الكبرى لإنشاء جدول البيانات.</td></tr>
+                        <tr><td><span class="code-label">&lt;tr&gt;</span></td><td class="desc-text">إنشاء سطر أفقي داخل الجدول (Row).</td></tr>
+                        <tr><td><span class="code-label">&lt;th&gt;</span></td><td class="desc-text">خلية عنوان علوية مميزة بخط عريض (Header Cell).</td></tr>
+                        <tr><td><span class="code-label">&lt;td&gt;</span></td><td class="desc-text">خلية بيانات عادية ومحشوة بالمعلومات (Data Cell).</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;المنتج&lt;/th&gt;
+    &lt;th&gt;السعر&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;كوتشي رياضي&lt;/td&gt;
+    &lt;td&gt;450 ج.م&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="html">
+            <div class="lesson-card-header">
+                <h3>7. أوسمة الهيكلة والدلالات والمحددات (Layout & Selectors)</h3>
+                <span class="lesson-badge badge-html">HTML</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الكود / المحدد</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">&lt;header&gt;</span></td><td class="desc-text">وسام دلالي يمثل رأس الموقع العلوي (يحتوي على اللوجو والمنيو).</td></tr>
+                        <tr><td><span class="code-label">&lt;nav&gt;</span></td><td class="desc-text">وسام دلالي مخصص حصرياً لقوائم وروابط التنقل (Navigation).</td></tr>
+                        <tr><td><span class="code-label">&lt;div&gt;</span></td><td class="desc-text">حاوية عامة ومقسم عزل لعزل تجميعة من العناصر وتنسيقها (Division).</td></tr>
+                        <tr><td><span class="code-label">class="..."</span></td><td class="desc-text">محدد جماعي؛ يمكن تكراره لتطبيق ستايل CSS موحد على عدة عناصر.</td></tr>
+                        <tr><td><span class="code-label">id="..."</span></td><td class="desc-text">محدد فريد وشخصي؛ يُعطى لعنصر واحد فقط بالصفحة مستحيل التكرار.</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">&lt;header&gt;
+  &lt;nav&gt;
+    &lt;a href="#"&gt;الرئيسية&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;div class="product-card" id="special-item"&gt;
+  &lt;p&gt;محتوى كارت مخصص هنا&lt;/p&gt;
+&lt;/div&gt;</pre>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="lesson-card" data-lang="css">
+            <div class="lesson-card-header">
+                <h3>8. ديكور الألوان، الخطوط، الخلفيات، والمقاسات</h3>
+                <span class="lesson-badge badge-css">CSS</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الخاصية</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">color</span></td><td class="desc-text">تغيير وتحديد لون الخطوط والنصوص.</td></tr>
+                        <tr><td><span class="code-label">background-color</span></td><td class="desc-text">تلوين مساحة خلفية الصناديق والكروت.</td></tr>
+                        <tr><td><span class="code-label">font-size</span></td><td class="desc-text">تحديد حجم خط النصوص بوحدات القياس (px أو rem).</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">/* تلوين والتحكم في كلاس برجراف مخصص */
+.custom-paragraph {
+    color: #ffffff; /* نص أبيض */
+    background-color: #1e1b4b; /* خلفية كحلي داكنة */
+    font-size: 16px; /* حجم خط متوسط ومريح */
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="css">
+            <div class="lesson-card-header">
+                <h3>9. الإطارات (Border) وصناعة الكروت والتحكم بالعناصر</h3>
+                <span class="lesson-badge badge-css">CSS</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الخاصية</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">border</span></td><td class="desc-text">إنشاء برواز وإطار خارجي حول العنصر (يحدد سمكه، شكله، ولونه).</td></tr>
+                        <tr><td><span class="code-label">border-radius</span></td><td class="desc-text">عمل انحناء وقص ناعم دائري لحواف الكروت والبرواز لتبدو عصرية.</td></tr>
+                        <tr><td><span class="code-label">padding</span></td><td class="desc-text">مسافة الأمان والهوامش **الداخلية** لحماية النصوص داخل الكارت.</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">/* تلوين وعمل ستايل كارت منتج فخم وحواف ناعمة */
+.product-card-neon {
+    border: 2px solid #2563eb; /* إطار أزرق مضيء */
+    border-radius: 15px; /* حواف دائرية فخمة */
+    padding: 20px; /* مسافة أمان داخلية مريحة للعين */
+    background: #040405; /* خلفية سوداء */
+}
+
+/* استهداف عنوان محدد داخل الكارت لتعديله */
+.product-card-neon h3 {
+    color: #facc15; /* لون عنوان ذهبي */
+    font-size: 22px;
+}</pre>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="lesson-card" data-lang="js">
+            <div class="lesson-card-header">
+                <h3>10. ميكانيكية الطباعة والرسائل التنبيهية (Output)</h3>
+                <span class="lesson-badge badge-js">JavaScript</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الأمر البرمجي</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">alert()</span></td><td class="desc-text">إظهار نافذة رسالة منبثقة تنبيهية للمستخدم فوق الشاشة (Popup).</td></tr>
+                        <tr><td><span class="code-label">console.log()</span></td><td class="desc-text">طباعة البيانات وعرضها داخل لوحة تحكم المطورين الفنية بالمتصفح للفحص.</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">// إخراج رسالة ترحيبية فورية تظهر للمستخدم
+alert("مرحباً بك في أكاديمية Eng. Ibrahim!");
+
+// طباعة جملة فحص خلفية مخفية في الكونسول
+console.log("تم تحميل ملفات الجافا سكريبت بنجاح 100%"); </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="js">
+            <div class="lesson-card-header">
+                <h3>11. العمليات الحسابية (الجمع، الطرح، الضرب، القسمة)</h3>
+                <span class="lesson-badge badge-js">JavaScript</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">العلامة البرمجية</th><th>شرح العملية ومثالها</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">+</span></td><td class="desc-text">عملية **الجمع** لحساب إجمالي الفاتورة أو إضافة سلع.</td></tr>
+                        <tr><td><span class="code-label">-</span></td><td class="desc-text">عملية **الطرح** لخصم كوبونات الخصم من السعر النهائي.</td></tr>
+                        <tr><td><span class="code-label">*</span></td><td class="desc-text">عملية **الضرب** (النجمة) لضرب سعر السلعة في كميتها.</td></tr>
+                        <tr><td><span class="code-label">/</span></td><td class="desc-text">عملية **القسمة** (السلاشد) لتقسيم إجمالي الحساب على الأفراد.</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">let price = 100;
+let quantity = 3;
+
+let total = price * quantity; // ضرب (الناتج 300)
+let discount = total - 50;   // طرح (الناتج 250)
+let tax = discount + 20;     // جمع (الناتج 270)
+let perPerson = tax / 2;     // قسمة (الناتج 135)
+
+console.log(perPerson);</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-card" data-lang="js">
+            <div class="lesson-card-header">
+                <h3>12. صناعة وتسمية الدوال وتوليد الحركات (Functions)</h3>
+                <span class="lesson-badge badge-js">JavaScript</span>
+            </div>
+            <div class="lesson-card-body">
+                <table class="explain-table">
+                    <thead>
+                        <tr><th style="width: 30%;">الأمر / المفهوم</th><th>شرح المهمة والوظيفة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="code-label">function</span></td><td class="desc-text">الكلمة المحجوزة لبناء بلوك برمجى معزول يحمل اسماً معيناً ويؤدي وظيفة عند استدعائه.</td></tr>
+                        <tr><td><span class="code-label">اسم الدالة</span></td><td class="desc-text">يجب اختيار اسم دالة واضح يعبر عن وظيفتها (مثل `calculateTotal` أو `showMsg`).</td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-code-title"><i class="fa-solid fa-terminal"></i> كود التجربة:</div>
+                <div class="code-box-wrapper">
+                    <pre class="code-snippet">// 1. صناعة دالة مخصصة لطباعة رسالة نجاح الشراء وتسميتها بوضوح
+function showSuccessMessage() {
+    alert("تمت عملية الشراء من كفرصقر ستورز بنجاح وجاري تجهيز طلبك!");
+}
+
+// 2. استدعاء وتشغيل الدالة لتنفيذ الأكواد التي بداخلها فورا
+showSuccessMessage();</pre>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-indicator"></div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="../home.html" class="nav-link"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a></li>
+            <li class="nav-item"><a href="ROOM.html" class="nav-link"><i class="fa-solid fa-door-open"></i><span>الغرف</span></a></li> 
+            <li class="nav-item"><a href="COD.HTML" class="nav-link"><i class="fa-solid fa-code"></i><span>الأكواد</span></a></li>
+            <li class="nav-item"><a href="acont.html" class="nav-link"><i class="fa-regular fa-user"></i><span>حسابي</span></a></li>
+        </ul>
+    </nav>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            /* 1. آلية عمل محرك تصفية وفلترة الكروت التعليمية */
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const lessonCards = document.querySelectorAll('.lesson-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // إدارة الكلاس النشط والمضيء بين الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter');
+
+                    lessonCards.forEach(card => {
+                        const cardLang = card.getAttribute('data-lang');
+                        
+                        // تأثيرات الإخفاء والإظهار التفاعلية الانسيابية الفخمة
+                        if (filterValue === 'all' || filterValue === cardLang) {
+                            card.style.display = 'block';
+                            setTimeout(() => { 
+                                card.style.opacity = '1'; 
+                                card.style.transform = 'scale(1)'; 
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.96)';
+                            setTimeout(() => { 
+                                card.style.display = 'none'; 
+                            }, 250);
+                        }
+                    });
+                });
+            });
+
+            /* 2. سكريبت تشغيل شريط الـ Bottom Nav تلقائياً وتحريك المؤشر المضيء خلفه */
+            const nav = document.querySelector('.bottom-nav');
+            const indicator = document.querySelector('.nav-indicator');
+            const navLinks = document.querySelectorAll(".nav-link");
+            const currentFile = window.location.pathname.split("/").pop().toLowerCase();
+
+            let hasActive = false;
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                const linkHref = link.getAttribute("href");
+                if (linkHref && linkHref !== "#") {
+                    const linkFile = linkHref.split("/").pop().toLowerCase();
+                    if (currentFile === linkFile && linkFile !== "") {
+                        link.classList.add("active");
+                        setTimeout(() => updateIndicator(link), 50);
+                        hasActive = true;
+                    }
+                }
+            });
+
+            if (!hasActive && navLinks[2]) {
+                navLinks[2].classList.add("active");
+                setTimeout(() => updateIndicator(navLinks[2]), 50);
+            }
+
+            function updateIndicator(activeLink) {
+                if (!indicator || !nav) return;
+                const navRect = nav.getBoundingClientRect();
+                const linkRect = activeLink.getBoundingClientRect();
+                const leftPosition = linkRect.left - navRect.left;
+                indicator.style.width = `${linkRect.width}px`;
+                indicator.style.left = `${leftPosition}px`;
+            }
+
+            window.addEventListener("resize", () => {
+                const active = document.querySelector(".nav-link.active");
+                if (active) updateIndicator(active);
+            });
+        });
+    </script>
+</body>
+</html>

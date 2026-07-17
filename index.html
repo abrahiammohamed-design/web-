@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta tag لضمان ثبات التصميم على الموبايل ومنع الزووم المزعج -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بوابة الدخول | أكاديمية المهندس إبراهيم</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@700;900&display=swap">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: #050209; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; overflow-x: hidden; }
+
+        .cosmic-bg { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; pointer-events: none; }
+        .glow-orb-1 { position: absolute; width: 300px; height: 300px; top: -50px; right: -50px; background: radial-gradient(circle, rgba(147, 51, 234, 0.3) 0%, transparent 70%); filter: blur(90px); animation: floatGlow 8s ease-in-out infinite alternate; }
+        .glow-orb-2 { position: absolute; width: 300px; height: 300px; bottom: -50px; left: -50px; background: radial-gradient(circle, rgba(234, 179, 8, 0.2) 0%, transparent 70%); filter: blur(80px); animation: floatGlow 12s ease-in-out infinite alternate-reverse; }
+
+        @keyframes floatGlow { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(40px) scale(1.15); } }
+
+        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #050209; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; transition: all 0.6s ease; }
+        .preload-title { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; color: #ffffff; animation: pulseText 1.5s infinite alternate; }
+        .preload-title span { color: #facc15; }
+
+        .platform-intro { position: relative; z-index: 5; text-align: center; margin-bottom: 30px; }
+        .eng-name { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: #ffffff; margin-bottom: 10px; }
+        .eng-name span { color: #facc15; }
+        .platform-desc { font-size: 0.85rem; color: #94a3b8; max-width: 350px; margin: 0 auto; line-height: 1.6; }
+
+        .login-card-glow-wrapper { position: relative; z-index: 5; width: 100%; max-width: 380px; padding: 2px; border-radius: 24px; background: linear-gradient(135deg, rgba(147, 51, 234, 0.4), rgba(250, 204, 21, 0.4)); }
+        .login-card { background: rgba(13, 8, 22, 0.95); backdrop-filter: blur(20px); border-radius: 22px; padding: 30px 20px; width: 100%; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-wrapper input { width: 100%; padding: 15px 45px 15px 15px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; color: #ffffff; font-size: 16px; outline: none; }
+        .input-wrapper input:focus { border-color: #facc15; }
+        .input-wrapper i { position: absolute; right: 15px; color: #666; }
+
+        .submit-neon-btn { width: 100%; padding: 15px; background: linear-gradient(90deg, #eab308, #facc15); border: none; border-radius: 14px; color: #050209; font-weight: 900; cursor: pointer; }
+        .error-toast { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 10px; border-radius: 10px; margin-bottom: 15px; display: none; text-align: center; }
+
+        @keyframes pulseText { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="cosmic-bg"><div class="glow-orb-1"></div><div class="glow-orb-2"></div></div>
+
+    <div id="preloader">
+        <div class="preload-title">ABRAHIAM <span>ACADEMY</span></div>
+    </div>
+
+    <header class="platform-intro">
+        <h1 class="eng-name">ABRAHIAM <span>ACADEMY</span></h1>
+        <p class="platform-desc">المنصة التعليمية المتطورة للويب وتطوير الواجهات البرمجية.</p>
+    </header>
+
+    <main class="login-card-glow-wrapper">
+        <div class="login-card">
+            <div class="error-toast" id="errorBox">بيانات الدخول غير صحيحة!</div>
+            <form id="secureLoginForm">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="username" placeholder="اسم المستخدم (ABRAHIAM)" required>
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="كلمة السر (123123)" required>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+                <button type="submit" class="submit-neon-btn">دخول المنصة</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // التحميل لمدة 1.5 ثانية
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("preloader").style.opacity = "0";
+                document.getElementById("preloader").style.visibility = "hidden";
+            }, 1500);
+        });
+
+        document.getElementById("secureLoginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const user = document.getElementById("username").value.trim();
+            const pass = document.getElementById("password").value;
+
+            if (user === "ABRAHIAM" && pass === "123123") {
+                localStorage.setItem("isLoggedIn", "true");
+                window.location.href = "home.html"; 
+            } else {
+                document.getElementById("errorBox").style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

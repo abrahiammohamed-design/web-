@@ -1,0 +1,1157 @@
+/* ==========================================================================
+   1. إعدادات عامة والخلفية الملونة الحديثة
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    /* 🎨 تدرج لوني انسيابي نابض بالحياة بدلاً من الخلفية البيضاء */
+    background: linear-gradient(135deg, #eef2f7 0%, #e0e7ff 50%, #f5f3ff 100%);
+    color: #1e293b;
+    min-height: 100vh;
+    padding-bottom: 120px;
+    overflow-x: hidden;
+}
+
+/* 🎬 أنيميشن الظهور التدريجي */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   2. سكشن التعريف بالمهندس (Hero Section)
+   ========================================================================== */
+.hero-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+/* 🖼️ ضبط حجم وأبعاد الصورة الشخصية */
+.hero-image-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 320px; /* العرض الأقصى لكتلة الصورة */
+    aspect-ratio: 4/5; /* النسبة المثالية لصور البورتريه الشخصية لتظهر بحجمها الطبيعي كاملاً */
+    border-radius: 24px; /* زوايا مستديرة أنيقة وعصرية */
+    background: #ffffff;
+    padding: 10px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: all 0.4s ease;
+}
+
+.image-wrapper:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(2, 132, 199, 0.15);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* لملء المساحة بشكل مثالي بدون تشويه الصورة */
+    border-radius: 16px;
+}
+
+/* 📝 كتلة النصوص والتعريف */
+.hero-text-box {
+    flex: 1.3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.badge {
+    background-color: rgba(255, 255, 255, 0.7);
+    color: #4f46e5;
+    border: 1px solid rgba(79, 70, 229, 0.15);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    backdrop-filter: blur(4px);
+}
+
+.hero-name {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.hero-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #4f46e5; /* لون متناسق مع التدرج الجديد للموقع */
+    margin-bottom: 20px;
+}
+
+.hero-bio {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #334155;
+    margin-bottom: 30px;
+}
+
+.highlight {
+    color: #4f46e5;
+    font-weight: 700;
+    background-color: rgba(79, 70, 229, 0.06);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(79, 70, 229, 0.1);
+    display: inline-block;
+    margin: 2px 0;
+}
+
+/* 🔘 أزرار التحكم والروابط */
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(79, 70, 229, 0.35);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #334155;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff;
+    color: #0f172a;
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   3. ضبط التجاوب الكامل على الموبايل (Responsive Layout)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .hero-section {
+        padding: 40px 16px;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-text-box {
+        align-items: center;
+    }
+
+    .hero-name {
+        font-size: 2.1rem;
+    }
+
+    .hero-title {
+        font-size: 1.15rem;
+    }
+
+    .image-wrapper {
+        max-width: 260px; /* حجم متناسق جداً للموبايل دون التأثير على نسبة الطول */
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   4. الهيدر السفلي الثابت المتناسق مع الألوان الجديدة
+   ========================================================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 420px;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 6px 10px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    z-index: 1000;
+}
+
+.nav-menu {
+    display: flex;
+    position: relative;
+    list-style: none;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 12px 0;
+    width: 100%;
+    transition: color 0.3s ease;
+}
+
+.nav-link i {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nav-link.active {
+    color: #4f46e5;
+}
+
+.nav-link.active i {
+    transform: translateY(-4px);
+}
+
+.nav-indicator {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    height: calc(100% - 12px);
+    width: 0;
+    background-color: #eeebff;
+    border-radius: 18px;
+    z-index: 1;
+    border: 1px solid #e0daff;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+
+/* ==========================================================================
+   5. الفاصل الاحترافي النحيف والموفر للمساحة بالطول
+   ========================================================================== */
+.section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 15px auto; /* مساحة صغيرة جداً بالطول للحفاظ على ارتفاع الصفحة */
+    padding: 0 20px;
+    gap: 15px;
+    opacity: 0.7;
+}
+
+/* خط نحيف وانسيابي جداً */
+.divider-line {
+    flex: 1;
+    height: 1px; /* تم تقليله لـ 1 بكسل فقط ليكون غاية في النحافة */
+    background: linear-gradient(90deg, rgba(79, 70, 229, 0) 0%, rgba(79, 70, 229, 0.25) 50%, rgba(79, 70, 229, 0) 100%);
+}
+
+/* أيقونة صغيرة ومدمجة بدون أبعاد ضخمة */
+.divider-icon {
+    width: 28px; /* حجم صغير جداً وموفر للمساحة */
+    height: 28px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(79, 70, 229, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4f46e5;
+    font-size: 0.75rem; /* خط صغير وأنيق */
+}
+
+/* ==========================================================================
+   6. سكشن محطة التحكم والتعلم الذكي (Learning Hub)
+   ========================================================================== */
+.learning-hub {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.hub-container {
+    display: grid;
+    grid-template-columns: repeat(4, 11fr); /* 4 أعمدة متساوية بجانب بعضها بالكمبيوتر */
+    gap: 20px;
+}
+
+/* 💠 تصميم الكروت العصري المضيء */
+.hub-card {
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.03);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* تأثير تمرير الماوس على الكارت */
+.hub-card:hover {
+    transform: translateY(-5px);
+    background-color: #ffffff;
+    box-shadow: 0 20px 35px rgba(79, 70, 229, 0.08);
+    border-color: rgba(79, 70, 229, 0.15);
+}
+
+/* 🎨 أيقونات الكروت الملونة والهادئة */
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+
+/* تنوع ألوان الأيقونات المتناسقة */
+.icon-blue { background-color: #e0f2fe; color: #0284c7; }
+.icon-purple { background-color: #f3e8ff; color: #9333ea; }
+.icon-amber { background-color: #fef3c7; color: #d97706; }
+.icon-teal { background-color: #ccfbf1; color: #0d9488; }
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.card-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #475569;
+    margin-bottom: 20px;
+    flex-grow: 1; /* يضمن توازي الأزرار أسفل الكروت دائماً */
+}
+
+/* 🔘 تصميم أزرار الكروت */
+.card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    width: 100%;
+    justify-content: center;
+}
+
+/* ألوان الأزرار المتطابقة مع الأيقونات */
+.btn-blue { background-color: #f0f9ff; color: #0284c7; }
+.btn-blue:hover { background-color: #0284c7; color: #fff; }
+
+.btn-purple { background-color: #faf5ff; color: #9333ea; }
+.btn-purple:hover { background-color: #9333ea; color: #fff; }
+
+.btn-amber { background-color: #fffbeb; color: #d97706; }
+.btn-amber:hover { background-color: #d97706; color: #fff; }
+
+.btn-teal { background-color: #f0fdfa; color: #0d9488; }
+.btn-teal:hover { background-color: #0d9488; color: #fff; }
+
+/* ==========================================================================
+   📱 حماية الشاشة وضبط التمرير الأفقي للموبايل (Horizontal Scroll)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .learning-hub {
+        padding: 0; /* إلغاء الحواف الخارجية ليتمدد السحب لآخر الشاشة */
+    }
+
+    .hub-container {
+        display: flex;
+        overflow-x: auto; /* تفعيل السحب الأفقي */
+        scroll-snap-type: x mandatory;
+        padding: 10px 20px 25px 20px; /* مسافة مريحة تحت وفوق الكروت */
+        gap: 16px;
+        /* إخفاء شريط التمرير التقليدي ليكون المظهر ناصع الأناقة */
+        -ms-overflow-style: none;  
+        scrollbar-width: none; 
+    }
+    
+    .hub-container::-webkit-scrollbar {
+        display: none; /* إخفاء شريط التمرير لجوجل كروم وسفاري */
+    }
+
+    .hub-card {
+        min-width: 260px; /* تحديد حجم الكارت الواحد أثناء السحب */
+        max-width: 260px;
+        scroll-snap-align: start;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+}
+/* ==========================================================================
+   📱 ضبط كروت الموبايل لتأخذ عرض الشاشة مع إشارة ذكية للكارت التالي (Peek)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .learning-hub {
+        padding: 0; /* إلغاء الحواف لتمدد السحب لآخر الشاشة */
+    }
+
+    .hub-container {
+        display: flex;
+        overflow-x: auto; /* تفعيل السحب الأفقي */
+        scroll-snap-type: x mandatory;
+        /* إضافة padding-left ليعطي مساحة للكارت التالي ليظهر طرفه كإشارة */
+        padding: 10px 20px 25px 20px; 
+        gap: 12px; /* تقليل الفجوة بين الكروت لتقريبها في الموبايل */
+        
+        /* إخفاء شريط التمرير الافتراضي المزعج */
+        -ms-overflow-style: none;  
+        scrollbar-width: none; 
+    }
+    
+    .hub-container::-webkit-scrollbar {
+        display: none; /* إخفاء السكرول بار في كروم وسفاري */
+    }
+
+    .hub-card {
+        /* 🎯 المعادلة السحرية: الكارت يأخذ 85% من عرض الشاشة، والـ 15% المتبقية تترك للكارت التالي ليظهر طرفه */
+        min-width: 85%; 
+        max-width: 85%;
+        scroll-snap-align: start;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+        background-color: #ffffff; /* جعل الكارت أبيض صريح في الموبايل لزيادة وضوحه */
+    }
+}
+
+/* ==========================================================================
+   9. سكشن نموذج التواصل (Contact Section)
+   ========================================================================== */
+.contact-section {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.contact-container {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* بطاقة المعلومات الجانبية */
+.contact-info-card {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.contact-info-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 10px 0;
+}
+
+.contact-info-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.info-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateX(-5px);
+    border-color: #4f46e5;
+}
+
+.info-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #f1f5f9;
+    color: #4f46e5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.whatsapp-color {
+    background-color: #e8fbf1;
+    color: #128c7e;
+}
+
+/* بطاقة النموذج والـ Inputs */
+.contact-form-card {
+    flex: 1.3;
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 30px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #0f172a;
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+    text-align: right;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.06);
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+/* زر الإرسال المطور */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #128c7e, #25d366); /* ألوان هادئة مستوحاة من الواتساب */
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(18, 140, 126, 0.2);
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(18, 140, 126, 0.3);
+}
+
+/* ضبط التجاوب في الموبايل */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .contact-info-card, .contact-form-card {
+        padding: 20px;
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================================
+   10. سكشن التمويه الحركي والـ Translation (Camouflage Magic Grid)
+   ========================================================================== */
+.magic-skills-section {
+    max-width: 480px; /* محكم جداً ومثالي لعرض الموبايل بدون تشتيت */
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.magic-badge {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(110, 136, 196, 0.2);
+    color: #6e88c4;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* شبكة مدمجة 3 كروت في الصف متناسقة تماماً لشاشات الهواتف */
+.magic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* 💠 تصميم الكارت المموه (نفس لون ونبض الخلفية تماماً) */
+.magic-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    
+    /* 🎯 الخدعة البرمجية: جعل الكارت يمتص نفس لون خلفية الـ body المتحركة ليكون مموهاً بنسبة 100% */
+    background: transparent; 
+    border: 1px solid rgba(255, 255, 255, 0.05); /* حد شفاف جداً غير مرئي تقريباً */
+    border-radius: 24px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    perspective: 1000px; /* تفعيل عمق البعد الثالث الرائع */
+}
+
+/* حاوية المحتويات الداخلية للكارت */
+.magic-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* أنيميشن في غاية النعومة */
+}
+
+/* الأيقونات في الحالة العادية (تأخذ ألواناً هادئة جداً ممتصة من الخلفية) */
+.magic-icon {
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.35); /* شبه مخفية ومندمجة مع التصميم */
+    transition: all 0.4s ease;
+}
+
+/* اسم اللغة الافتراضي (مخفي تماماً وصغير جداً) */
+.magic-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0); /* شفاف تماماً */
+    transform: translateY(10px); /* مزاح لأسفل */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   🚀 سحر الـ Animation والـ Translation والـ Glow عند اللمس والتفاعل
+   ========================================================================== */
+
+/* التأثير الجماعي للحركة والإزاحة المهارية عند الضغط أو التمرير */
+.magic-card:hover .magic-content,
+.magic-card:active .magic-content {
+    /* 🎯 زلزال حركي (Translation): الكارت يندفع للأمام ولأعلى بـ 3D Effect */
+    transform: translateY(-8px) translateZ(15px) scale(1.08);
+    background: rgba(15, 23, 42, 0.85); /* يظهر الكارت فجأة من العدم بلون داكن فخم */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* إظهار الاسم فجأة وعمل ترانزليشن عكسي ليعود لمكانه */
+.magic-card:hover .magic-name,
+.magic-card:active .magic-name {
+    color: #ffffff;
+    transform: translateY(0); /* الترانزليشن يعود لمكانه الأصلي بنعومة */
+}
+
+/* 🎨 تخصيص انفجار الضوء واللون لكل لغة عند التفاعل */
+
+/* HTML5 */
+.html-magic:hover .magic-icon, .html-magic:active .magic-icon { color: #ff6b2b; filter: drop-shadow(0 0 12px #ff6b2b); }
+.html-magic:hover, .html-magic:active { box-shadow: 0 15px 30px rgba(255, 107, 43, 0.4); }
+
+/* CSS3 */
+.css-magic:hover .magic-icon, .css-magic:active .magic-icon { color: #00b4d8; filter: drop-shadow(0 0 12px #00b4d8); }
+.css-magic:hover, .css-magic:active { box-shadow: 0 15px 30px rgba(17, 0, 253, 0.5); }
+
+/* JavaScript */
+.js-magic:hover .magic-icon, .js-magic:active .magic-icon { color: #facc15; filter: drop-shadow(0 0 12px #facc15); }
+.js-magic:hover, .js-magic:active { box-shadow: 0 15px 30px rgba(250, 204, 21, 0.4); }
+
+/* Bootstrap */
+.bootstrap-magic:hover .magic-icon, .bootstrap-magic:active .magic-icon { color: #c084fc; filter: drop-shadow(0 0 12px #c084fc); }
+.bootstrap-magic:hover, .bootstrap-magic:active { box-shadow: 0 15px 30px rgba(46, 16, 101, 0.6); }
+
+/* PHP */
+.php-magic:hover .magic-icon, .php-magic:active .magic-icon { color: #818cf8; filter: drop-shadow(0 0 12px #818cf8); }
+.php-magic:hover, .php-magic:active { box-shadow: 0 15px 30px rgba(110, 136, 196, 0.4); }
+
+/* SQL */
+.sql-magic:hover .magic-icon, .sql-magic:active .magic-icon { color: #2dd4bf; filter: drop-shadow(0 0 12px #2dd4bf); }
+.sql-magic:hover, .sql-magic:active { box-shadow: 0 15px 30px rgba(45, 212, 191, 0.4); }
+
+/* 💻 عند عرض الكمبيوتر تترتب بشكل شريطي مذهل */
+@media (min-width: 769px) {
+    .magic-skills-section { max-width: 850px; }
+    .magic-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .magic-icon { font-size: 2rem; }
+}
+
+/* ==========================================================================
+   💠 تصميم الكارت الممتزج بالتدريج مع الخلفية (Glow Camouflage Card)
+   ========================================================================== */
+.magic-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    
+    /* 🎯 الدمج بالتدريج: خلفية زجاجية شبه شفافة لتمتص ألوان الخلفية المتحركة وتظهر فوقها بنقاء */
+    background: rgba(255, 255, 255, 0.03); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* حدود ناعمة جداً ممتصة من لون صفحتك (#6e88c4) ليتحدد الكارت بوضوح */
+    border: 1px solid rgba(110, 136, 196, 0.25); 
+    border-radius: 24px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    perspective: 1000px; 
+    
+    /* ظهور مثالي متدرج بنسبة 85% في الحالة العادية ليكون واضحاً ومريحاً للعين */
+    opacity: 0.85;
+    
+    /* توهج خفي جداً بلون الصفحة حول الكارت وهو ثابت */
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3), inset 0 0 10px rgba(110, 136, 196, 0.05);
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* الحاوية الداخلية للمحتوى */
+.magic-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    transition: all 0.4s ease;
+}
+
+/* الأيقونة في الحالة العادية (ظاهرة بلون أبيض ثلجي نقي وجذاب) */
+.magic-icon {
+    font-size: 1.9rem;
+    color: rgba(255, 255, 255, 0.75); 
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+    transition: all 0.4s ease;
+}
+
+/* اسم اللغة (مخفي بذكاء أسفل الأيقونة ويظهر مع الـ Translation) */
+.magic-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0); 
+    transform: translateY(8px); 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   🚀 سحر الحركة والـ Translation العنيف والنور الساطع عند اللمس
+   ========================================================================== */
+
+/* تأثير التفاعل عند مرور الماوس أو اللمس بالإصبع على الموبايل */
+.magic-card:hover,
+.magic-card:active {
+    opacity: 1; /* ظهور كامل وناصع بنسبة 100% */
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.magic-card:hover .magic-content,
+.magic-card:active .magic-content {
+    /* الـ Translation الإزاحة الحركية للخارج ولأعلى */
+    transform: translateY(-10px) translateZ(20px) scale(1.05);
+    /* الكارت يصبح زجاجاً مظلماً فخماً يكسر ألوان الخلفية الحية */
+    background: rgba(15, 23, 42, 0.85); 
+}
+
+/* إرجاع الاسم لمكانه وإظهاره بلون أبيض صريح */
+.magic-card:hover .magic-name,
+.magic-card:active .magic-name {
+    color: #07e257;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   💠 تصميم الكارت الصريح والظاهر جداً (High-Contrast Cyber Card)
+   ========================================================================== */
+.magic-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    
+    /* 🎯 جعل الكارت أبيض صريح وناصع ليكون ظاهراً بوضوح 100% فوق الخلفية الداكنة */
+    background: #ffffff; 
+    
+    /* حدود واضحة وقوية ممتصة من ألوان صفحتك لتحديد الكرت */
+    border: 2px solid #6e88c4; 
+    border-radius: 24px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    perspective: 1000px; 
+    
+    /* ظهور كامل وصريح بدون أي شفافية تضيع الكارت */
+    opacity: 1 !important; 
+    
+    /* ظل داكن وقوي تحت الكرت ليبرزه ويجعله يطفو فوق الخلفية المتحركة */
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.4);
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* الحاوية الداخلية للمحتوى */
+.magic-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    background: #ffffff; /* التأكيد على اللون الأبيض بالداخل */
+    transition: all 0.4s ease;
+    
+}
+
+/* الأيقونات في الحالة العادية (ظاهرة بألوانها الأصلية القوية والواضحة جداً) */
+.magic-icon {
+    font-size: 2rem;
+    transition: all 0.4s ease;
+}
+
+/* الألوان الأصلية للأيقونات فوق الكارت الأبيض لضمان أعلى وضوح */
+.html-magic .magic-icon { color: #ff6b2b; }
+.css-magic .magic-icon { color: #1100fd; } /* لون الأزرق الكهربائي لصفحتك */
+.js-magic .magic-icon { color: #b8860b; } /* ذهبي غامق واضح على الأبيض */
+.bootstrap-magic .magic-icon { color: #722ed1; }
+.php-magic .magic-icon { color: #2f54eb; }
+.sql-magic .magic-icon { color: #00758f; }
+
+/* اسم اللغة (يظهر بخط داكن وواضح جداً تحت الأيقونة عند اللمس) */
+.magic-name {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #0f172a; /* لون داكن صريح */
+    opacity: 0; /* مخفي في البداية لتأثير المفاجأة */
+    transform: translateY(10px); 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   🚀 سحر الحركة والـ Translation والانفجار اللوني عند اللمس
+   ========================================================================== */
+
+/* عند مرور الماوس أو اللمس بالإصبع على الفون */
+.magic-card:hover .magic-content,
+.magic-card:active .magic-content {
+    /* الـ Translation الحركي للأمام ولأعلى بقوة */
+    transform: translateY(-12px) translateZ(25px) scale(1.05);
+    
+    /* عند اللمس، يقلب الكارت للون ليلي غامق وفخم جداً وينفجر الضوء من حوله */
+    background: #0f172a; 
+}
+
+/* تحويل لون الأيقونة والإشعاع عند اللمس */
+.magic-card:hover .magic-icon, .magic-card:active .magic-icon {
+    transform: scale(1.1);
+}
+.html-magic:hover .magic-icon, .html-magic:active .magic-icon { color: #ff6b2b; filter: drop-shadow(0 0 10px #ff6b2b); }
+.css-magic:hover .magic-icon, .css-magic:active .magic-icon { color: #00b4d8; filter: drop-shadow(0 0 10px #00b4d8); }
+.js-magic:hover .magic-icon, .js-magic:active .magic-icon { color: #facc15; filter: drop-shadow(0 0 10px #facc15); }
+.bootstrap-magic:hover .magic-icon, .bootstrap-magic:active .magic-icon { color: #c084fc; filter: drop-shadow(0 0 10px #c084fc); }
+.php-magic:hover .magic-icon, .php-magic:active .magic-icon { color: #818cf8; filter: drop-shadow(0 0 10px #818cf8); }
+.sql-magic:hover .magic-icon, .sql-magic:active .magic-icon { color: #2dd4bf; filter: drop-shadow(0 0 10px #2dd4bf); }
+
+/* تغيير الحدود وإظهار الاسم باللون الأبيض الناصع داخل الكارت المظلم */
+.magic-card:hover, .magic-card:active {
+    border-color: #ffffff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.magic-card:hover .magic-name,
+.magic-card:active .magic-name {
+    opacity: 1;
+    color: #e20d0d;
+    transform: translateY(0);
+}
+
+/* اسم اللغة (يظهر بخط داكن فخم وثابت) */
+.magic-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    
+    /* 🎯 لون الخط في الحالة العادية فوق الكارت الأبيض */
+    color: #0f172a; 
+    
+    /* جعل الاسم شبه شفاف في البداية ليبرز بقوة عند اللمس */
+    opacity: 0.6; 
+    
+    transform: translateY(5px); 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   11. سكشن الفوتر المائل الفخم (Royal Angled Cyber Footer)
+   ========================================================================== */
+.royal-angled-footer {
+    position: relative;
+    background-color: #09090b; /* أسود حالك فاخر وجذاب */
+    
+    /* 🎯 الخدعة المهارية: قص الفوتر بزاوية ميلان انسيابية حادة من الأعلى جهة اليمين لشمال */
+    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+    -webkit-clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+    
+    padding: 70px 20px 25px 20px; /* زيادة الحشو العلوي للتعويض عن الميلان */
+    margin-top: 60px;
+    overflow: hidden;
+}
+
+/* 🎆 هالة الضوء البنفسجي العائمة في الخلفية (Purple Aurora Glow) */
+.purple-aurora-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #2e1065 0%, transparent 70%); /* لون البنفسجي الملكي الخاص بك */
+    opacity: 0.7;
+    filter: blur(40px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.royal-footer-container {
+    max-width: 450px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2; /* فوق إضاءة البنفسجي الخلفية */
+}
+
+/* ✒️ اسم البشمهندس باللون الأبيض والذهب الصافي */
+.royal-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.royal-title span {
+    color: #facc15; /* لمسة الذهب النيوني الصافي */
+    text-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+}
+
+/* حاوية الأزرار للموبايل */
+.royal-buttons-grid {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    justify-content: center;
+}
+
+/* 💠 ستايل الكارت والزر الذهبي الملكي المضيء */
+.royal-btn {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 12px 22px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.8); /* قاعدة زجاجية مظلمة جداً */
+    border: 2px solid #eab308; /* حدود ذهبية صريحة ومضيئة */
+    color: #facc15; /* نص ذهبي مشع */
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* تأثير الانفجار الضوئي والتأرجح اللمسي للموبايل والـ Translation */
+.royal-btn:hover, .royal-btn:active {
+    background: linear-gradient(135deg, #eab308, #facc15); /* يتحول بالكامل لذهب صلب مشع عند اللمس */
+    color: #ea0404; /* انعكاس الخط للأسود الحالك لتوضيح القراءة */
+    border-color: #ffffff;
+    box-shadow: 0 0 25px rgba(250, 204, 21, 0.6);
+    transform: translateY(-5px); /* إزاحة للأعلى (Translation) */
+}
+
+/* خط الحقوق الصامت في النهاية */
+.royal-copyright {
+    font-size: 0.72rem;
+    color:red;
+    margin-top: 5px;
+}
+
+/* 📱 ضبط تناسق الميلان وحجم الخطوط على الموبايل لتكون بروفيشنال بالملي */
+@media (max-width: 480px) {
+    .royal-angled-footer {
+        clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); /* تقليل الميلان قليلاً ليناسب مقاس شاشة الفون */
+        padding: 55px 15px 20px 15px;
+    }
+    .royal-buttons-grid {
+        gap: 10px;
+    }
+    .royal-btn {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+    }
+}
+
+
+     :root {
+            --engineer-blue: #00d4ff; /* لون الإضاءة الهندسي */
+            --bg-dark: #0f1117;
+            --panel-bg: rgba(20, 25, 35, 0.9);
+        }
+
+
+        /* زر المهندس - بسيط ومحدد */
+        .menu-toggle-btn {
+            position: fixed; top: 20px; right: 20px;
+            background: var(--panel-bg); color: var(--engineer-blue);
+            border: 1px solid var(--engineer-blue);
+            width: 45px; height: 45px; border-radius: 8px;
+            cursor: pointer; z-index: 3000; font-size: 20px;
+        }
+
+        /* القائمة الجانبية - احترافية وبزوايا هندسية */
+        .app-sidebar {
+            width: 40%; height: 100vh;
+            background: var(--panel-bg);
+            backdrop-filter: blur(15px);
+            position: fixed; top: 0; right: -40%;
+            transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 2500; border-right: 2px solid var(--engineer-blue);
+        }
+        .app-sidebar.active { right: 0; }
+
+        /* العناصر - نمط تقني */
+        .menu-item {
+            display: flex; align-items: center; padding: 15px 30px;
+            margin: 10px 20px; color: #fff; text-decoration: none;
+            border-left: 3px solid transparent; transition: 0.3s;
+            font-size: 16px; font-weight: 500;
+        }
+        .menu-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 3px solid var(--engineer-blue);
+        }
+        .menu-item i { margin-left: 15px; color: var(--engineer-blue); width: 25px; }
+
+        .overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; z-index:2400; }
+        .overlay.active { display:block; }

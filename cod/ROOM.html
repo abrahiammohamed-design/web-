@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>غرفة التحدي البرمجي | Eng. Ibrahim</title>
+    <!-- خطوط ومكتبات الأيقونات الشهيرة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Fira+Code:wght@400;700&display=swap">
+
+    <style>
+        /* ==========================================================================
+           🎨 ستايل صفحة الغرفة البرمجية الملكية (Luxury Coding Room)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .royal-room-body {
+            background-color: #0c0a0f; /* أسود أرجواني عميق جداً */
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 🌌 الهالة الضوئية البنفسجية في الخلفية */
+        .room-bg-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            top: -100px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(46, 16, 101, 0.4) 0%, transparent 70%);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 🌟 ستايل الهيدر العلوي */
+        .room-header {
+            background: rgba(12, 10, 15, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(234, 179, 8, 0.15); /* حد ذهبي خفيف */
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .back-btn {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        .back-btn:hover { color: #facc15; }
+
+        .room-logo { font-size: 1.3rem; font-weight: 900; }
+        .room-logo span { color: #facc15; text-shadow: 0 0 10px rgba(250, 204, 21, 0.4); }
+
+        .status-badge {
+            background: rgba(16, 119, 129, 0.1);
+            border: 1px solid rgba(16, 119, 129, 0.4);
+            color: #2dd4bf;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #2dd4bf;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        /* 💻 مساحة العمل المرنة (Workspace) */
+        .workspace-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* بجانب بعض في شاشات الكمبيوتر */
+            gap: 25px;
+            flex: 1;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* 💠 الكروت الرئيسية (المحرر والنتيجة) */
+        .editor-card, .preview-card {
+            background: #040405; /* أسود مخملي */
+            border: 2px solid rgba(46, 16, 101, 0.8); /* حد بنفسجي ملكي */
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 450px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .card-top-bar {
+            background: #110f14;
+            padding: 14px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .window-controls { display: flex; gap: 6px; }
+        .ctrl-dot { width: 11px; height: 11px; border-radius: 50%; }
+        .ctrl-dot.close { background: #ef4444; }
+        .ctrl-dot.minimize { background: #f59e0b; }
+        .ctrl-dot.expand { background: #10b981; }
+
+        .editor-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #facc15;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ✒️ منطقة كتابة الأكواد */
+        .editor-body { display: flex; flex: 1; position: relative; background: #040405; }
+        .line-gutter {
+            display: flex; flex-direction: column; padding: 15px 10px;
+            color: rgba(46, 16, 101, 0.8); font-family: 'Fira Code', monospace;
+            font-size: 0.85rem; font-weight: 700; text-align: center; border-left: 1px solid rgba(255,255,255,0.03);
+            user-select: none;
+        }
+
+        .code-input {
+            flex: 1; background: transparent; border: none; outline: none;
+            color: #e2e8f0; padding: 15px; font-family: 'Fira Code', monospace;
+            font-size: 0.9rem; line-height: 1.6; resize: none; direction: ltr; text-align: left;
+        }
+
+        /* 🎯 شاشة العرض والأزرار الذهبية */
+        .preview-title { font-size: 0.85rem; font-weight: 700; color: #ffffff; }
+        .text-gold { color: #facc15; margin-left: 5px; }
+
+        .run-btn {
+            background: linear-gradient(135deg, #eab308, #facc15); /* زر ذهبي نيون صلب */
+            border: none; color: #0c0a0f; padding: 6px 16px; border-radius: 10px;
+            font-size: 0.8rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.3); transition: all 0.3s;
+        }
+        .run-btn:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(250, 204, 21, 0.5); }
+
+        .preview-body { flex: 1; background: #ffffff; position: relative; } 
+        #live-output { width: 100%; height: 100%; border: none; background: #ffffff; }
+
+        /* ==========================================================================
+           🌟 ستايل الفوتر المائل الفخم
+           ========================================================================== */
+        .room-angled-footer {
+            background-color: #040405;
+            clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+            -webkit-clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+            padding: 60px 20px 20px 20px; margin-top: auto; text-align: center;
+        }
+        .royal-footer-container { max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+        .royal-title { font-size: 1.3rem; font-weight: 900; color: #ffffff; }
+        .royal-title span { color: #facc15; }
+        .royal-buttons-grid { display: flex; gap: 12px; justify-content: center; }
+        .royal-btn {
+            text-decoration: none; font-size: 0.8rem; font-weight: 800; padding: 10px 20px; border-radius: 12px;
+            background: #0c0a0f; border: 2px solid #eab308; color: #facc15; display: flex; align-items: center; gap: 6px; transition: all 0.3s;
+        }
+        .royal-btn:hover { background: #facc15; color: #040405; transform: translateY(-3px); box-shadow: 0 0 15px rgba(250, 204, 21, 0.4); }
+        .royal-copyright { font-size: 0.7rem; color: rgba(255,255,255,0.2); }
+
+        @keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* ==========================================================================
+           📱 التجاوب الكامل على شاشات الموبايل (تحويل لعمود واحد فوق بعض)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .workspace-container {
+                grid-template-columns: 1fr; 
+                padding: 0 12px;
+                margin: 15px auto;
+                gap: 20px;
+            }
+            .editor-card, .preview-card { min-height: 380px; }
+            .room-angled-footer { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); padding-top: 45px; }
+        }
+/* ==========================================================================
+   📱 ستايل شريط التنقل السفلي الملكي (Royal Bottom Navigation)
+   ========================================================================== */
+:root {
+    --bg-dark-velvet: #040405;   /* أسود مخملي */
+    --purple-royal: #2e1065;     /* بنفسجي ملكي عميق */
+    --gold-neon: #facc15;        /* ذهب نيون صريح */
+    --text-muted: #94a3b8;       /* رمادي هادئ للنصوص غير النشطة */
+}
+
+/* الحاوية الرئيسية للشريط السفلي */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: rgba(4, 4, 5, 0.85); /* أسود مخملي شفاف */
+    backdrop-filter: blur(15px);           /* تأثير الزجاج الضبابي الفخم */
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(46, 16, 101, 0.4); /* حد بنفسجي علوي خفيف */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* ضمان بقائه فوق جميع عناصر الصفحة */
+    padding: 0 10px;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* القائمة الداخلية للأزرار */
+.nav-menu {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 500px; /* الحفاظ على أبعاد متناسقة حتى على الشاشات الكبيرة */
+    justify-content: space-between;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* عنصر القائمة المفرد */
+.nav-item {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    z-index: 2; /* فوق الفاصل الخلفي ليبقى النص والأيقونة مقروءة */
+}
+
+/* روابط الأزرار */
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    width: 100%;
+    height: 60px;
+    border-radius: 14px;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 4px;
+}
+
+/* تصميم الأيقونات داخل الأزرار */
+.nav-link i {
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+/* تصميم النصوص تحت الأيقونات */
+.nav-link span {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* 🌟 الحالة النشطة للزر الحالي (Active State) */
+.nav-link.active {
+    color: var(--gold-neon); /* يتحول اللون للذهب النيوني */
+}
+
+.nav-link.active i {
+    transform: translateY(-2px); /* حركة قفز خفيفة للأيقونة المضاءة */
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+}
+
+/* 🎯 الفاصل الخلفي الذهبي المتحرك (The Magic Indicator) */
+.nav-indicator {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 48px; /* طول الهالة الخلفية */
+    background: radial-gradient(circle, rgba(46, 16, 101, 0.9) 0%, rgba(12, 10, 15, 0.4) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.3); /* حد ذهبي خفيف للهالة */
+    border-radius: 14px;
+    z-index: 1; /* خلف عناصر الأزرار */
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); /* حركة فيزيائية ناعمة وسلسة */
+    pointer-events: none; /* لمنع حجب الضغط عن الأزرار */
+    box-shadow: inset 0 0 12px rgba(46, 16, 101, 0.6);
+}
+
+/* تأثير نبضي خفيف للحد السفلي للشريط */
+.bottom-nav::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple-royal), var(--gold-neon), var(--purple-royal), transparent);
+    opacity: 0.7;
+}
+        
+    </style>
+</head>
+<body class="royal-room-body">
+     <!-- 🛠️ الهيدر السفلي المضيء والثابت -->
+   <nav class="bottom-nav">
+    <div class="nav-indicator"></div>
+    <ul class="nav-menu">
+        <!-- تأكد من كتابة اسم صفحتك الرئيسية هنا بدلاً من #، وليكن index.html -->
+        <li class="nav-item"><a href="../home.html" class="nav-link"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a></li>
+        <li class="nav-item"><a href="ROOM.html" class="nav-link"><i class="fa-solid fa-door-open"></i><span>الغرف</span></a></li> 
+        <li class="nav-item"><a href="COD.HTML" class="nav-link"><i class="fa-solid fa-code"></i><span>الأكواد</span></a></li>
+        <li class="nav-item"><a href="acont.html" class="nav-link"><i class="fa-regular fa-user"></i><span>حسابي</span></a></li>
+    </ul>
+</nav>
+<script src="nod.js"></script>
+
+    <!-- 🌌 خلفية الجزيئات المضيئة -->
+    <div class="room-bg-glow"></div>
+
+    <!-- 🌟 الهيدر الصافي للمحرر -->
+    <header class="room-header">
+        <div class="header-right">
+            <a href="../home.html" class="back-btn"><i class="fa-solid fa-arrow-right"></i></a>
+            <span class="room-logo">ENG. <span>ABRAHIAM MOHAMED</span></span>
+        </div>
+        <div class="header-left">
+            <span class="status-badge"><span class="live-dot"></span> متصل حياً</span>
+        </div>
+    </header>
+
+    <!-- 💻 ساحة المطور الملكية -->
+    <main class="workspace-container">
+        
+        <!-- 1️⃣ شاشة الكتابة الواحدة والكاملة -->
+        <div class="editor-card">
+            <div class="card-top-bar">
+                <div class="window-controls">
+                    <span class="ctrl-dot close"></span>
+                    <span class="ctrl-dot minimize"></span>
+                    <span class="ctrl-dot expand"></span>
+                </div>
+                <div class="editor-title">
+                    <i class="fa-solid fa-code"></i> محرر الأكواد الذكي
+                </div>
+            </div>
+
+            <div class="editor-body">
+                <div class="line-gutter">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                </div>
+                <textarea class="code-input" spellcheck="false" placeholder="اكتب كود الـ HTML هنا..."></textarea>
+            </div>
+        </div>
+
+        <!-- 2️⃣ شاشة العرض والنتيجة الواحدة -->
+        <div class="preview-card">
+            <div class="card-top-bar">
+                <span class="preview-title"><i class="fa-solid fa-desktop text-gold"></i> شاشة العرض الحية</span>
+                <button class="run-btn" id="run-btn"><i class="fa-solid fa-play"></i> تشغيل الكود</button>
+            </div>
+            <div class="preview-body">
+                <iframe id="live-output"></iframe>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 🌟 الفوتر المائل الفخم -->
+    <footer class="room-angled-footer">
+        <div class="royal-footer-container">
+            <h3 class="royal-title">Eng. <span>Ibrahim</span></h3>
+            <div class="royal-buttons-grid">
+                <a href="tel:+20108061560" class="royal-btn gold-phone">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>0108061560</span>
+                </a>
+                <a href="https://wa.me/20108061560" target="_blank" class="royal-btn gold-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>واتساب</span>
+                </a>
+            </div>
+            <p class="royal-copyright">جميع الحقوق محفوظة © 2026</p>
+        </div>
+    </footer>
+<br>
+<br><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<br>
+<br>
+nh
+    <!-- 🚀 سكريبت التشغيل المباشر -->
+    <script>
+        document.getElementById('run-btn').addEventListener('click', function() {
+            const codeInput = document.querySelector('.code-input').value;
+            const output = document.getElementById('live-output');
+            
+            const documentContent = output.contentDocument || output.contentWindow.document;
+            documentContent.open();
+            documentContent.write(codeInput);
+            documentContent.close();
+        });
+
+        // كود تجريبي يظهر عند التحميل مباشرة للتحقق من كفاءة العرض
+        document.querySelector('.code-input').value = 
+`<div style="text-align:center; margin-top:60px; font-family:sans-serif;">
+    <h1 style="color: #2e1065; font-size: 28px;">مرحباً بك في المختبر البرمجي! 🚀</h1>
+    <p style="color: #eab308; font-size: 18px; font-weight: bold; margin: 15px 0;">Eng. Ibrahim Coding Room</p>
+    <button style="background: #2e1065; color: #fff; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">اضغط لتجربة التفاعل</button>
+</div>`;
+    </script>
+</body>
+</html>
